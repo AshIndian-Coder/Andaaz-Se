@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Andaaz Se — अंदाज़ से · measured recipes from family clips</title>
+<meta name="theme-color" content="#f4efe3">
+<meta name="description" content="Andaaz Se turns vague family cooking clips — every “thoda sa…” — into a measured, timestamped recipe with evidence on every step.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23f4efe3'/%3E%3Cpath d='M6 5.5v13' stroke='%23211d16' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M6 7h3.2M6 10h2M6 13h3.2M6 16h2' stroke='%23211d16' stroke-width='1.1' stroke-linecap='round'/%3E%3Crect x='13' y='6' width='2.6' height='12' rx='1.3' fill='%23c43d22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@400;600;700&family=Mukta:wght@400;600&family=Instrument+Serif:ital@1&display=swap">
+<style>
+/* Force the tape-blade color immediately so the page never flashes white */
+html, body { background: #f4efe3 !important; color: #211d16; }
+
+/* Tokens — default (~1440px). The tailor's tape: an ivory blade, ink print,
+   one red index mark. Bottle green is kept/saved. Ocher is "needs checking". */
+:root {
+  --bg: #f4efe3;
+  --panel: #faf7ee;
+  --raise: #fffdf6;
+  --text: #211d16;
+  --ink-soft: #5c5546;
+  --muted: #8a8271;
+  --seam: #ded6c3;
+  --mark: #c43d22;
+  --mark-deep: #9e2f1a;
+  --kept: #3f5d45;
+  --warn: #8a5a17;
+  --stat: #5c5546;
+  --border: rgba(33, 29, 22, 0.22);
+  --border-soft: rgba(33, 29, 22, 0.14);
+
+  --logo: 15.5px;
+  --logo-mark: 22px;
+  --nav: 14px;
+  --nav-h: 40px;
+  --btn: 13.5px;
+  --btn-h: 40px;
+  --hero-btn-h: 42px;
+  --h1: 48px;
+  --lede: 15.5px;
+  --badge: 12.5px;
+  --stat-size: 13.5px;
+  --header-y: 22px;
+  --header-x: 40px;
+  --stats-x: 72px;
+  --stats-y: 36px;
+  --hero-gap: 85px;
+  --copy-max: 860px;
+  --lede-max: 470px;
+}
+
+html, body {
+  background: var(--bg, #f4efe3);
+  color: var(--text, #211d16);
+}
+
+/* Type: Khand (display) + Mukta (body) + Instrument Serif italic for the
+   <em>, loaded via the Google Fonts <link> below — same families the app
+   self-hosts from frontend/public/fonts. */
+
+/* Universal reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Mukta", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  position: relative;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Layer stack */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.13 0 0 0 0 0.11 0 0 0 0 0.09 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The ambient "kitchen at dusk" wash — where the original page carried a
+   video, this page carries slow stove-light and the shadow of the tape.
+   Pure CSS: no video, no WebGL, no external assets. */
+.hero-photo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(60% 46% at 78% 16%, rgba(196, 61, 34, 0.07), transparent 70%),
+    radial-gradient(52% 44% at 14% 80%, rgba(138, 90, 23, 0.09), transparent 70%),
+    radial-gradient(70% 60% at 50% 110%, rgba(63, 93, 69, 0.07), transparent 70%),
+    linear-gradient(180deg, var(--bg) 0%, #efe9da 55%, #eae3d1 100%);
+}
+
+.hero-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(46% 40% at 50% 96%, rgba(196, 61, 34, 0.06), transparent 70%);
+  animation: stove-light 9s ease-in-out infinite alternate;
+}
+
+@keyframes stove-light {
+  from { opacity: 0.55; transform: translateY(0) scale(1); }
+  to   { opacity: 1; transform: translateY(-8px) scale(1.04); }
+}
+
+/* The tape: a ruler edge running down the right margin of the page. */
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 26px;
+  bottom: 0;
+  width: 16px;
+  background-image:
+    repeating-linear-gradient(to bottom, var(--muted) 0, var(--muted) 1px, transparent 1px, transparent 10px),
+    repeating-linear-gradient(to bottom, var(--ink-soft) 0, var(--ink-soft) 1px, transparent 1px, transparent 50px);
+  background-size: 9px 100%, 15px 100%;
+  background-position: right top;
+  background-repeat: no-repeat;
+  opacity: 0.35;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Header — 3-column grid */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: var(--header-y) var(--header-x) 10px;
+  z-index: 50;
+  position: relative;
+}
+
+/* Logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  justify-self: start;
+  font-family: "Khand", "Mukta", ui-sans-serif, system-ui, sans-serif;
+  font-size: calc(var(--logo) * 1.35);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.logo-mark {
+  width: var(--logo-mark);
+  height: var(--logo-mark);
+}
+
+.logo-hi {
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0;
+}
+
+/* Nav — ink pills with a red index tick on hover, same liquid shine
+   language as the tape-blade original. */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: center;
+}
+
+.nav-link {
+  height: var(--nav-h);
+  padding: 0 18px;
+  border-radius: 7px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(33, 29, 22, 0.30);
+  background: linear-gradient(105deg, #26221a 0%, #35301f 48%, #4a4433 100%);
+  color: #f3efe3;
+  font-family: "Khand", "Mukta", ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--nav);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.nav-link:hover::before {
+  transform: translateX(120%);
+}
+
+.nav-link:hover {
+  border-color: rgba(196, 61, 34, 0.75);
+  background: linear-gradient(105deg, #35301f 0%, #4a4433 45%, #625a44 100%);
+  box-shadow: 0 0 18px rgba(196, 61, 34, 0.16);
+}
+
+/* Burger */
+.burger {
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 12px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(33, 29, 22, 0.06);
+  z-index: 60;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.burger:hover {
+  border-color: rgba(33, 29, 22, 0.4);
+  background: rgba(33, 29, 22, 0.09);
+}
+
+.burger-bar {
+  width: 16px;
+  height: 1.5px;
+  background: var(--text);
+  border-radius: 1px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+body.menu-open .burger-bar:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+body.menu-open .burger-bar:nth-child(2) {
+  opacity: 0;
+}
+
+body.menu-open .burger-bar:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* Menu backdrop */
+.menu-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(33, 29, 22, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, backdrop-filter 0.28s ease;
+}
+
+body.menu-open .menu-backdrop {
+  opacity: 1;
+  visibility: visible;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* Buttons — shared ink-and-seam language */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--btn-h);
+  padding: 0 16px;
+  border-radius: 6px;
+  font-family: "Khand", "Mukta", ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--btn);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease, filter 0.35s ease;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.45) 48%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translateX(130%);
+}
+
+.btn-solid {
+  background: linear-gradient(180deg, #2e2920 0%, #211d16 48%, #171410 100%);
+  color: #f4efe3;
+  border: 1px solid #211d16;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.btn-solid:hover {
+  background: linear-gradient(180deg, #3a3427 0%, #2c2720 42%, #211d16 100%);
+  border-color: #9e2f1a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 22px rgba(196, 61, 34, 0.22), 0 8px 18px rgba(33, 29, 22, 0.18);
+}
+
+.btn-ghost {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(33, 29, 22, 0.04) 50%, rgba(138, 130, 113, 0.10));
+  color: var(--text);
+  border: 1px solid rgba(33, 29, 22, 0.30);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.btn-ghost:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.75), rgba(33, 29, 22, 0.03) 48%, rgba(196, 61, 34, 0.08));
+  border-color: rgba(196, 61, 34, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 20px rgba(196, 61, 34, 0.16);
+}
+
+.header-cta {
+  justify-self: end;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 8px 24px var(--hero-gap);
+  min-height: 0;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: var(--copy-max);
+  width: 100%;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #4a4433 0%, #35301f 52%, #211d16 100%);
+  color: #f2eee3;
+  font-family: "Khand", "Mukta", ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--badge);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.badge-star {
+  width: 18px;
+  height: 20px;
+  filter: drop-shadow(0 0 3px rgba(196, 61, 34, 0.45));
+}
+
+/* H1 — Khand display, two masked lines */
+h1 {
+  font-family: "Khand", "Mukta", ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--h1);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.12;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.headline-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.15em 0.14em;
+}
+
+h1 em {
+  font-family: "Instrument Serif", "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.06em;
+  letter-spacing: 0;
+  color: var(--mark);
+}
+
+/* Lede */
+.lede {
+  max-width: var(--lede-max);
+  margin-top: 18px;
+  color: var(--ink-soft);
+  font-size: var(--lede);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+/* Hero actions */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.hero-actions .btn {
+  height: var(--hero-btn-h);
+  padding: 0 18px;
+}
+
+.hero-actions .btn-solid:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 26px rgba(196, 61, 34, 0.30), 0 8px 18px rgba(33, 29, 22, 0.2);
+}
+
+/* Stats footer — the tape's readout */
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 var(--stats-x) var(--stats-y);
+  padding-bottom: max(var(--stats-y), env(safe-area-inset-bottom));
+  color: var(--stat);
+  font-family: "Khand", "Mukta", ui-sans-serif, system-ui, sans-serif;
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--stat-size);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.stat b {
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.stat-icon-wide {
+  width: 34px;
+  height: 21px;
+}
+
+/* Entrance animations — resting opacity is 1 so the page is never blank
+   if animations fail. */
+.appear {
+  opacity: 1;
+  animation-duration: 1.05s;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-delay: var(--d, 0.08s);
+}
+
+.appear--scale { animation-name: in-scale; }
+.appear--soft  { animation-name: in-soft; }
+.appear--mask  { animation-name: in-mask; }
+.appear--pop   { animation-name: in-pop; }
+.appear--btn   { animation-name: in-btn; }
+.appear--side  { animation-name: in-side; }
+.appear--stat  { animation-name: in-stat; }
+
+.is-in {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  filter: none !important;
+}
+
+@keyframes in-scale {
+  from { opacity: 0; transform: scale(0.84); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes in-soft {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes in-mask {
+  from { opacity: 0; transform: translateY(40%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes in-pop {
+  0%   { opacity: 0; transform: scale(0.9); }
+  70%  { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes in-btn {
+  from { opacity: 0; transform: translateY(18px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes in-side {
+  from { opacity: 0; transform: translateX(22px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes in-stat {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.badge-star {
+  animation: in-star 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+@keyframes in-star {
+  from { transform: scale(0.2) rotate(-50deg); }
+  65%  { transform: scale(1.2) rotate(8deg); }
+  to   { transform: scale(1) rotate(0deg); }
+}
+
+h1 em {
+  animation: in-em 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+}
+
+@keyframes in-em {
+  from { opacity: 0.35; filter: blur(4px); }
+  to   { opacity: 1; filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .appear, .hero-photo, .hero h1 em, .badge-star {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+  }
+}
+
+/* Responsive — ≥1600 */
+@media (min-width: 1600px) {
+  :root {
+    --logo: 17px;
+    --logo-mark: 24px;
+    --nav: 15px;
+    --nav-h: 44px;
+    --btn: 15px;
+    --btn-h: 44px;
+    --hero-btn-h: 48px;
+    --h1: 64px;
+    --lede: 18px;
+    --badge: 13.5px;
+    --stat-size: 15px;
+    --header-y: 28px;
+    --header-x: 64px;
+    --stats-x: 96px;
+    --stats-y: 44px;
+    --copy-max: 980px;
+    --lede-max: 540px;
+  }
+  .nav-link { padding: 0 20px; }
+  .badge { margin-bottom: 26px; }
+  .lede { margin-top: 22px; }
+  .hero-actions { margin-top: 30px; gap: 12px; }
+  .stat-icon { width: 22px; height: 22px; }
+  .stat-icon-wide { width: 40px; height: 24px; }
+}
+
+/* Responsive — ≥1920 */
+@media (min-width: 1920px) {
+  :root {
+    --logo: 18px;
+    --logo-mark: 26px;
+    --nav: 16px;
+    --nav-h: 48px;
+    --btn: 16px;
+    --btn-h: 48px;
+    --hero-btn-h: 52px;
+    --h1: 76px;
+    --lede: 20px;
+    --badge: 14.5px;
+    --stat-size: 16px;
+    --header-y: 32px;
+    --header-x: 80px;
+    --stats-x: 120px;
+    --stats-y: 52px;
+    --copy-max: 1120px;
+    --lede-max: 620px;
+  }
+  .site-nav { gap: 10px; }
+  .nav-link { padding: 0 22px; }
+  .btn { padding: 0 22px; }
+  .badge { padding: 10px 15px; }
+  .stat-icon-wide { width: 44px; height: 26px; }
+}
+
+/* Responsive — ≥2560 */
+@media (min-width: 2560px) {
+  :root {
+    --h1: 88px;
+    --lede: 22px;
+    --header-x: 120px;
+    --stats-x: 160px;
+    --copy-max: 1280px;
+    --lede-max: 680px;
+  }
+}
+
+/* Responsive — 1280–1599 */
+@media (min-width: 1280px) and (max-width: 1599px) {
+  :root {
+    --h1: 54px;
+    --lede: 16px;
+    --header-x: 48px;
+    --stats-x: 80px;
+    --copy-max: 900px;
+  }
+}
+
+/* Responsive — 901–1279 */
+@media (min-width: 901px) and (max-width: 1279px) {
+  :root {
+    --logo: 15px;
+    --nav: 13px;
+    --nav-h: 36px;
+    --btn: 13px;
+    --btn-h: 38px;
+    --hero-btn-h: 40px;
+    --h1: 42px;
+    --lede: 15px;
+    --badge: 12px;
+    --stat-size: 12.5px;
+    --header-y: 16px;
+    --header-x: 28px;
+    --stats-x: 36px;
+    --stats-y: 28px;
+    --hero-gap: 64px;
+    --copy-max: 760px;
+    --lede-max: 440px;
+  }
+  .nav-link { padding: 0 14px; }
+  .badge { margin-bottom: 16px; }
+  .lede { margin-top: 14px; }
+  .hero-actions { margin-top: 20px; }
+}
+
+/* Responsive — ≥901 and max-height 850 */
+@media (min-width: 901px) and (max-height: 850px) {
+  :root {
+    --header-y: 14px;
+    --stats-y: 24px;
+    --hero-gap: 48px;
+    --h1: 40px;
+  }
+  .badge { margin-bottom: 12px; }
+  .lede { margin-top: 12px; }
+  .hero-actions { margin-top: 16px; }
+}
+
+/* Responsive — ≥901 and max-height 720 */
+@media (min-width: 901px) and (max-height: 720px) {
+  :root {
+    --h1: 34px;
+    --lede: 14px;
+    --hero-gap: 32px;
+    --stats-y: 18px;
+    --nav-h: 30px;
+    --btn-h: 34px;
+    --hero-btn-h: 36px;
+  }
+  .badge { margin-bottom: 8px; }
+}
+
+/* Desktop lock — one frame, no scroll */
+@media (min-width: 901px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+  .page {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+/* Responsive — ≤900 phone */
+@media (max-width: 900px) {
+  :root {
+    --logo: 16px;
+    --btn: 15px;
+    --btn-h: 46px;
+    --hero-btn-h: 48px;
+    --h1: 36px;
+    --lede: 16.5px;
+    --badge: 13.5px;
+    --stat-size: 15px;
+    --header-y: 16px;
+    --header-x: 18px;
+    --stats-x: 20px;
+    --stats-y: 28px;
+    --hero-gap: 36px;
+  }
+  html, body {
+    height: auto;
+    overflow-y: auto;
+  }
+  .header {
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    padding-left: max(var(--header-x), env(safe-area-inset-left));
+    padding-right: max(var(--header-x), env(safe-area-inset-right));
+    padding-top: max(var(--header-y), env(safe-area-inset-top));
+  }
+  .logo, .header-cta, .burger {
+    z-index: 80;
+  }
+  .burger {
+    display: grid;
+  }
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 96px 22px 32px;
+    padding-top: max(96px, calc(env(safe-area-inset-top) + 88px));
+    background: transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+  }
+  body.menu-open .site-nav {
+    opacity: 1;
+    visibility: visible;
+  }
+  body.menu-open {
+    overflow: hidden;
+  }
+  .nav-link {
+    width: 100%;
+    height: 56px;
+    font-size: 19px;
+    border-radius: 10px;
+  }
+  .hero {
+    padding: 20px 20px 64px;
+    align-items: flex-end;
+  }
+  .stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .stat {
+    white-space: normal;
+  }
+  .hero-copy {
+    max-width: 100%;
+  }
+  .lede {
+    max-width: 100%;
+  }
+  .hero-photo::after {
+    display: none;
+  }
+}
+
+/* Responsive — ≤560 */
+@media (max-width: 560px) {
+  :root {
+    --h1: 34px;
+    --lede: 16px;
+    --header-x: 16px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body style="background:#f4efe3;color:#211d16">
+
+<!-- Grain overlay (subtle paper tooth) -->
+<div class="grain"></div>
+
+<!-- Ambient kitchen-light wash + tape ruler edge -->
+<div class="hero-photo"></div>
+
+<!-- Page content -->
+<div class="page">
+
+  <!-- Menu backdrop for mobile -->
+  <div class="menu-backdrop"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="#top" class="logo appear appear--scale" aria-label="Andaaz Se — home" style="--d: 0.08s">
+      <svg class="logo-mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M6 5.5v13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M6 7h3.2M6 10h2M6 13h3.2M6 16h2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+        <rect x="13" y="6" width="2.6" height="12" rx="1.3" fill="#c43d22"/>
+      </svg>
+      <span>Andaaz Se</span>
+      <span class="logo-hi" lang="hi">अंदाज़ से</span>
+    </a>
+
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <a href="#top" class="nav-link appear appear--scale" style="--d: 0.16s">Home</a>
+      <a href="#how-it-works" class="nav-link appear appear--soft" style="--d: 0.28s">How It Works</a>
+      <a href="#evidence" class="nav-link appear appear--scale" style="--d: 0.40s">Evidence</a>
+      <a href="#stats" class="nav-link appear appear--soft" style="--d: 0.52s">The Tape</a>
+    </nav>
+
+    <a href="frontend/index.html" class="btn btn-solid header-cta appear appear--scale" style="--d: 0.34s">Open the App</a>
+
+    <button class="burger appear appear--scale" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false" style="--d: 0.34s">
+      <span class="burger-bar"></span>
+      <span class="burger-bar"></span>
+      <span class="burger-bar"></span>
+    </button>
+  </header>
+
+  <!-- Hero -->
+  <main class="hero" id="top">
+    <div class="hero-copy">
+      <div class="badge appear appear--pop" style="--d: 0.22s" id="how-it-works">
+        <svg class="badge-star" viewBox="0 0 24 24" fill="#c43d22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/>
+        </svg>
+        <span>Measured recipes from family clips</span>
+      </div>
+
+      <h1>
+        <span class="headline-line appear appear--mask" style="--d: 0.42s">
+          Dadi said <em>thoda sa</em> —
+        </span>
+        <span class="headline-line appear appear--mask" style="--d: 0.62s">
+          the recipe says one cup.
+        </span>
+      </h1>
+
+      <p class="lede appear appear--soft" style="--d: 0.82s; animation-duration: 1.25s" id="evidence">
+        Upload a family cooking clip. The pipeline transcribes every word, matches each gesture to a frame, and hands back a measured recipe with evidence on every step.
+      </p>
+
+      <div class="hero-actions">
+        <a href="frontend/index.html" class="btn btn-solid appear appear--btn" style="--d: 0.96s">Upload a Clip</a>
+        <a href="frontend/index.html?demo=sample" class="btn btn-ghost appear appear--side" style="--d: 1.10s">See a Sample Recipe</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Stats footer — the tape's readout -->
+  <footer class="stats" id="stats">
+    <div class="stat appear appear--stat" style="--d: 1.12s">
+      <svg class="stat-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- stopwatch: every step pinned to its moment in the clip -->
+        <circle cx="12" cy="13" r="8.2" stroke="#211d16" stroke-width="1.8"/>
+        <path d="M12 13V8.6" stroke="#c43d22" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M9.6 2.8h4.8" stroke="#211d16" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span><b>4</b> stages: transcribe · frames · agent · recipe</span>
+    </div>
+
+    <div class="stat appear appear--stat" style="--d: 1.28s">
+      <svg class="stat-icon stat-icon-wide" viewBox="0 0 34 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- tape measure: the vague words, read out to a measure -->
+        <path d="M2.5 6.5h24a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-24z" stroke="#211d16" stroke-width="1.6"/>
+        <path d="M6.5 6.5v3M10.5 6.5v4.6M14.5 6.5v3M18.5 6.5v4.6M22.5 6.5v3M26.5 6.5v4.6" stroke="#5c5546" stroke-width="1.2" stroke-linecap="round"/>
+        <rect x="27.2" y="12.6" width="3" height="3" rx="0.8" fill="#c43d22"/>
+      </svg>
+      <span>“<span lang="hi">thoda sa</span>” → <b>1 cup</b>, pinned to <b>00:47</b></span>
+    </div>
+
+    <div class="stat appear appear--stat" style="--d: 1.44s">
+      <svg class="stat-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- red index mark on a confirmed step -->
+        <circle cx="12" cy="12" r="9" stroke="#3f5d45" stroke-width="1.8"/>
+        <path d="M7.6 12.4l3 3 5.8-6.6" stroke="#3f5d45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>every step carries its <b>evidence</b></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // Animation fallback: if animations don't run, force show all elements.
+  var appearElements = document.querySelectorAll('.appear');
+  var heroPhoto = document.querySelector('.hero-photo');
+
+  function addIsIn(el) {
+    if (el && !el.classList.contains('is-in')) {
+      el.classList.add('is-in');
+    }
+  }
+
+  // Listen for animationend on each .appear element.
+  Array.prototype.forEach.call(appearElements, function(el) {
+    el.addEventListener('animationend', function() {
+      addIsIn(el);
+    }, { once: true });
+  });
+
+  if (heroPhoto) {
+    heroPhoto.addEventListener('animationend', function() {
+      addIsIn(heroPhoto);
+    }, { once: true });
+  }
+
+  // After two rAFs, check if animations are running.
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      var animationsRunning = false;
+      Array.prototype.forEach.call(appearElements, function(el) {
+        var animations = el.getAnimations();
+        if (animations && animations.length > 0) {
+          var hasActive = animations.some(function(a) {
+            return a.playState === 'running' || a.playState === 'finished';
+          });
+          if (hasActive) animationsRunning = true;
+        }
+      });
+
+      if (!animationsRunning) {
+        // Animations failed to start, force show everything.
+        Array.prototype.forEach.call(appearElements, addIsIn);
+        if (heroPhoto) addIsIn(heroPhoto);
+      }
+    });
+  });
+
+  // Burger menu toggle.
+  var burger = document.querySelector('.burger');
+  var nav = document.getElementById('site-nav');
+
+  function toggleMenu() {
+    var isOpen = document.body.classList.toggle('menu-open');
+    if (burger) {
+      burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      burger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    }
+  }
+
+  if (burger) {
+    burger.addEventListener('click', toggleMenu);
+  }
+
+  // Close menu on nav link click.
+  if (nav) {
+    var navLinks = nav.querySelectorAll('a');
+    Array.prototype.forEach.call(navLinks, function(link) {
+      link.addEventListener('click', function() {
+        if (document.body.classList.contains('menu-open')) {
+          toggleMenu();
+        }
+      });
+    });
+  }
+
+  // Close menu on Escape.
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+      toggleMenu();
+    }
+  });
+
+  // Close menu on resize to desktop.
+  var mediaQuery = window.matchMedia('(min-width: 901px)');
+  if (mediaQuery.addEventListener) {
+    mediaQuery.addEventListener('change', function(e) {
+      if (e.matches && document.body.classList.contains('menu-open')) {
+        toggleMenu();
+      }
+    });
+  } else if (mediaQuery.addListener) {
+    // Fallback for older browsers.
+    mediaQuery.addListener(function(e) {
+      if (e.matches && document.body.classList.contains('menu-open')) {
+        toggleMenu();
+      }
+    });
+  }
+
+})();
+</script>
+
+</body>
+</html>

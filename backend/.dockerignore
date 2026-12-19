@@ -1,0 +1,7 @@
+__pycache__
+*.pyc
+.aws-sam
+.env
+.env.local
+tests
+README.md

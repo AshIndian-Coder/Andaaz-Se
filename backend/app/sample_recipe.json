@@ -1,0 +1,108 @@
+{
+  "id": "sample-adrak-chai",
+  "title": "Dadi Ki Adrak-Chai",
+  "titleHi": "दादी की अदरक-चाय",
+  "tagline": "Winter morning in one cup — ginger crushed fresh, milk boiled in three waves. Every vague word from the clip, reprinted at its measured position.",
+  "servings": "1 cup",
+  "clipSec": 75,
+  "createdAt": "2026-12-19T00:00:00Z",
+  "ingredients": [
+    { "amount": "½", "unit": "cup", "name": "Water", "note": "120 ml" },
+    { "amount": "1", "unit": "tbsp", "name": "Ginger, crushed", "note": "one 2.5 cm piece" },
+    { "amount": "1½", "unit": "tsp", "name": "CTC tea leaves" },
+    { "amount": "250", "unit": "ml", "name": "Full-cream milk" },
+    { "amount": "2", "unit": "tsp", "name": "Sugar", "note": "adjust after the second boil" },
+    { "amount": "1", "unit": "pinch", "name": "Salt" }
+  ],
+  "steps": [
+    {
+      "id": "s-1",
+      "index": 1,
+      "timeSec": 0,
+      "text": "Pour ½ cup (120 ml) of water into a small kadhai and set it over medium-high heat.",
+      "dadiSaid": "थोड़ा पानी",
+      "measure": "½ cup · 120 ml",
+      "confidence": 0.95,
+      "needsCheck": false,
+      "confirmed": false
+    },
+    {
+      "id": "s-2",
+      "index": 2,
+      "timeSec": 10,
+      "text": "Crush a 2.5 cm piece of ginger with the back of a spoon until it frays — about 1 tbsp — and drop it into the water.",
+      "dadiSaid": "अदरक थोड़ा सा",
+      "measure": "1 tbsp crushed · a 2.5 cm piece",
+      "confidence": 0.78,
+      "needsCheck": true,
+      "confirmed": false
+    },
+    {
+      "id": "s-3",
+      "index": 3,
+      "timeSec": 20,
+      "text": "Let it boil hard. The first big bubble breaks the surface at 0:24 — that, not a timer, is the signal.",
+      "confidence": 0.91,
+      "needsCheck": false,
+      "confirmed": false
+    },
+    {
+      "id": "s-4",
+      "index": 4,
+      "timeSec": 30,
+      "text": "Stir in 1½ tsp of CTC tea leaves — once, so the leaves don't clump.",
+      "dadiSaid": "पत्ती चुटकी के बराबर",
+      "measure": "1½ tsp, level",
+      "confidence": 0.83,
+      "needsCheck": true,
+      "confirmed": false
+    },
+    {
+      "id": "s-5",
+      "index": 5,
+      "timeSec": 38,
+      "text": "Simmer for 40 seconds. The water should turn deep amber — the colour inside a marigold.",
+      "confidence": 0.96,
+      "needsCheck": false,
+      "confirmed": false
+    },
+    {
+      "id": "s-6",
+      "index": 6,
+      "timeSec": 48,
+      "text": "Pour in 250 ml of full-cream milk in a steady stream, down the side of the kadhai.",
+      "confidence": 0.89,
+      "needsCheck": false,
+      "confirmed": false
+    },
+    {
+      "id": "s-7",
+      "index": 7,
+      "timeSec": 56,
+      "text": "Add 2 tsp sugar and a pinch of salt. Taste after the second boil, not before — sugar settles as the chai reduces.",
+      "dadiSaid": "चीनी मुट्ठी भर",
+      "measure": "2 tsp · a pinch of salt",
+      "confidence": 0.72,
+      "needsCheck": true,
+      "confirmed": false
+    },
+    {
+      "id": "s-8",
+      "index": 8,
+      "timeSec": 62,
+      "text": "Let the chai rise three times. Lift the kadhai off the flame between each rise so it doesn't boil over.",
+      "confidence": 0.93,
+      "needsCheck": false,
+      "confirmed": false
+    },
+    {
+      "id": "s-9",
+      "index": 9,
+      "timeSec": 70,
+      "text": "Strain into a warm cup. Hold the strainer close — the steam carries half the ginger.",
+      "confidence": 0.97,
+      "needsCheck": false,
+      "confirmed": false
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Andaaz Se — clip → Transcribe → cue frames → Strands agent → measured recipe
+
+Parameters:
+  BedrockModelId:
+    Type: String
+    Default: amazon.nova-lite-v1:0
+    Description: Bedrock model the Strands agent calls. Nova Lite needs no use-case form.
+  TranscribeLanguage:
+    Type: String
+    Default: auto
+    Description: >-
+      auto (detect hi-IN + en-IN, Hinglish-friendly), or a fixed code such as hi-IN or en-IN.
+      Also accepts auto:hi-IN,en-IN,ta-IN to override the offered language list.
+  TranscribeVocabulary:
+    Type: String
+    Default: ""
+    Description: Optional Transcribe custom vocabulary name (kitchen words); leave empty to skip.
+  MaxClipSec:
+    Type: Number
+    Default: 1800
+    Description: Longest accepted clip in seconds (default 30 minutes).
+  ChunkSec:
+    Type: Number
+    Default: 240
+    Description: Long clips are transcribed in chunks of this many seconds.
+  DemoFallback:
+    Type: String
+    Default: "0"
+    AllowedValues: ["0", "1"]
+    Description: 1 = finish failed jobs with the bundled sample recipe (set before recording the demo).
+  EnableTransferAcceleration:
+    Type: String
+    Default: "0"
+    AllowedValues: ["0", "1"]
+    Description: >-
+      1 = enable S3 Transfer Acceleration on the clip bucket and presign browser
+      uploads through the accelerate endpoint (faster long-haul uploads, e.g.
+      from India to us-east-1; small extra per-GB transfer charge). Takes a few
+      minutes to propagate after the stack updates.
+
+Conditions:
+  EnableAccel: !Equals [!Ref EnableTransferAcceleration, "1"]
+
+Globals:
+  Function:
+    Timeout: 900
+    MemorySize: 2048
+
+Resources:
+  ClipBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "andaaz-se-clips-${AWS::AccountId}-${AWS::Region}"
+      AccelerationConfiguration: !If [EnableAccel, { Status: Enabled }, !Ref "AWS::NoValue"]
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      CorsConfiguration:
+        CorsRules:
+          # Presigned PUTs are scoped to one key + content type, so a wide
+          # origin list here does not expose the bucket.
+          - AllowedOrigins: ["*"]
+            AllowedMethods: [GET, PUT, HEAD]
+            AllowedHeaders: ["*"]
+            ExposeHeaders: [ETag]
+            MaxAge: 3000
+
+  JobsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      Dockerfile: Dockerfile
+      DockerContext: .
+    Properties:
+      PackageType: Image
+      Timeout: 900
+      MemorySize: 2048
+      # Larger /tmp so a big clip + decoded WAV + frame JPEGs fit comfortably.
+      EphemeralStorage:
+        Size: 1024
+      Environment:
+        Variables:
+          CLIP_BUCKET: !Ref ClipBucket
+          JOBS_TABLE: !Ref JobsTable
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+          TRANSCRIBE_LANGUAGE: !Ref TranscribeLanguage
+          TRANSCRIBE_VOCABULARY: !Ref TranscribeVocabulary
+          TRANSCRIBE_DIARIZATION: "1"
+          MAX_SPEAKERS: "4"
+          CHUNK_SEC: !Ref ChunkSec
+          MAX_CLIP_SEC: !Ref MaxClipSec
+          MAX_UPLOAD_MB: "500"
+          MAX_LOCAL_CLIP_MB: "300"
+          TRANSCRIBE_DEADLINE_SEC: "600"
+          TRANSCRIBE_CHUNK_CONCURRENCY: "8"
+          S3_TRANSFER_ACCELERATION: !Ref EnableTransferAcceleration
+          MAX_FRAMES: "12"
+          FRAME_WIDTH: "960"
+          COVERAGE_FRAMES: "2"
+          GESTURE_OFFSET_SEC: "1.0"
+          HEARTBEAT_SEC: "20"
+          STALE_JOB_SEC: "240"
+          DEMO_FALLBACK: !Ref DemoFallback
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref ClipBucket
+        - DynamoDBCrudPolicy:
+            TableName: !Ref JobsTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - transcribe:StartTranscriptionJob
+                - transcribe:GetTranscriptionJob
+              Resource: "*"
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:InvokeModelWithResponseStream
+              Resource: "*"
+        - Statement:
+            # The async self-invoke that hands the job to the worker path.
+            - Effect: Allow
+              Action:
+                - lambda:InvokeFunction
+              Resource: !Sub "arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-ApiFunction-*"
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins: ["*"]
+          AllowMethods: ["*"]
+          AllowHeaders: ["*"]
+
+Outputs:
+  ApiUrl:
+    Description: Set VITE_API_BASE to this (no trailing slash).
+    Value: !GetAtt ApiFunctionUrl.FunctionUrl
+  Bucket:
+    Value: !Ref ClipBucket
+  Table:
+    Value: !Ref JobsTable
+  FunctionName:
+    Value: !Ref ApiFunction

@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   The Vesper language, printed for Andaaz Se: a pure-black blade, white ink,
+   liquid-metal nav pills, frosted-glass buttons, one white index glow.
+   Red is retired — "here, now" is a white mark with a cool glow. Bottle green
+   and ocher survive only as the two functional chips (confirmed / check),
+   frosted into the same glass language.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-blade: #000000;
+  --color-panel: #0c0c0c;
+  --color-raise: #151515;
+  --color-ink: #ffffff;
+  --color-ink-hover: #f3f6ff;
+  --color-ink-soft: #9a9a9a;
+  --color-ink-faint: #6e6e6e;
+  --color-seam: rgba(255, 255, 255, 0.14);
+  --color-mark: #ffffff;
+  --color-mark-deep: #d5def2;
+  --color-kept: #9fc7a8;
+  --color-warn: #d9a353;
+
+  --font-display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", "Times New Roman", Times, serif;
+}
+
+/* ---- Self-hosted app fonts retired: the Vesper skin speaks Inter +
+        Instrument Serif italic, loaded from Google Fonts in index.html. ---- */
+
+@layer base {
+  html {
+    /* No gray/blue tap flash, no font inflation in landscape, no
+       pull-to-refresh hijacking the app's own scroll. */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+  }
+
+  body {
+    @apply bg-blade font-body text-ink antialiased;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* iOS Safari zooms into inputs under 16px and never zooms back out. */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  /* Fire clicks immediately (no double-tap-zoom wait) and never let a
+     long-press select a control's label. Content text stays selectable. */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  ::selection {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mark-deep);
+    outline-offset: 2px;
+  }
+
+  textarea,
+  input {
+    caret-color: #ffffff;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    border: 2px solid #000000;
+  }
+  ::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+}
+
+@layer components {
+  /* ---- Liquid-glass buttons (the Vesper language) ---- */
+  .btn {
+    @apply relative inline-flex min-h-11 cursor-pointer touch-manipulation items-center justify-center gap-2 overflow-hidden rounded-md px-4 leading-none whitespace-nowrap isolate;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease, filter 0.35s ease, transform 0.15s ease-out;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.45) 48%, transparent 76%);
+    transform: translateX(-130%);
+    transition: transform 0.65s ease;
+    pointer-events: none;
+  }
+  .btn:hover::after {
+    transform: translateX(130%);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .btn-ink {
+    background: linear-gradient(180deg, #ffffff 0%, #e7e7e7 48%, #cfcfcf 100%);
+    color: #111111;
+    border: 1px solid #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+  .btn-ink:hover:not(:disabled) {
+    background: linear-gradient(180deg, #ffffff 0%, #f3f6ff 42%, #d5def2 100%);
+    border-color: #f2f6ff;
+    box-shadow: inset 0 1px 0 #ffffff, 0 0 22px rgba(186, 208, 255, 0.35), 0 8px 18px rgba(255, 255, 255, 0.12);
+  }
+
+  .btn-quiet {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.45) 50%, rgba(160, 175, 200, 0.08));
+    color: #ffffff;
+    border: 1px solid rgba(198, 198, 198, 0.45);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    background: linear-gradient(135deg, rgba(210, 225, 255, 0.18), rgba(0, 0, 0, 0.35) 48%, rgba(180, 195, 220, 0.16));
+    border-color: rgba(220, 230, 255, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 20px rgba(170, 200, 255, 0.22);
+  }
+
+  .btn-kept {
+    cursor: default;
+    background: linear-gradient(135deg, rgba(159, 199, 168, 0.16), rgba(0, 0, 0, 0.4) 50%, rgba(159, 199, 168, 0.08));
+    color: var(--color-kept);
+    border: 1px solid rgba(159, 199, 168, 0.5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .icon-btn {
+    @apply inline-flex h-11 w-11 touch-manipulation items-center justify-center rounded-md text-ink-soft select-none;
+    transition: color 0.15s ease, background-color 0.15s ease, transform 0.1s ease-out;
+  }
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+  }
+  .icon-btn:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  /* ---- Liquid-metal nav pill (the Vesper header language) ---- */
+  .nav-pill {
+    position: relative;
+    display: inline-flex;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0 18px;
+    border: 1px solid rgba(198, 198, 198, 0.55);
+    border-radius: 7px;
+    background: linear-gradient(105deg, #050505 0%, #2a2a2a 48%, #4a4a4a 100%);
+    color: #f3f3f3;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .nav-pill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.6s ease;
+    pointer-events: none;
+  }
+  .nav-pill:hover::before {
+    transform: translateX(120%);
+  }
+  .nav-pill:hover {
+    border-color: rgba(235, 235, 235, 0.9);
+    background: linear-gradient(105deg, #111111 0%, #3a3a3a 45%, #6a6a6a 100%);
+    box-shadow: 0 0 18px rgba(200, 210, 230, 0.18);
+  }
+
+  /* ---- The tape, reprinted in white ticks on black ---- */
+  .tape-ruler {
+    background-image:
+      repeating-linear-gradient(to bottom, var(--color-ink-faint) 0, var(--color-ink-faint) 1px, transparent 1px, transparent 10px),
+      repeating-linear-gradient(to bottom, var(--color-ink-soft) 0, var(--color-ink-soft) 1px, transparent 1px, transparent 50px);
+    background-size: 9px 100%, 15px 100%;
+    background-position: left top;
+    background-repeat: no-repeat;
+  }
+
+  /* ---- White-smoke background (the Vesper hero clip) + paper grain ---- */
+  .smoke-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #000000;
+  }
+
+  /* Exactly vesper.html's hero-photo: the clip at full strength, no scrim,
+     no blur, no CSS blobs. The smoke is the video, nothing else. */
+  .smoke-layer video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* vesper's overlay is transparent because its copy sits low, over the dark
+     half of the clip. This app's copy sits on the bright band, and the
+     processing/review screens are dense with small text — so the clip gets a
+     uniform dim. The smoke still reads as white-on-black, the copy stays
+     legible. */
+  .smoke-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+  }
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---- The Vesper stats readout (footer) ---- */
+  .stats-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 72px 36px;
+    padding-bottom: max(36px, env(safe-area-inset-bottom));
+    color: #d8d8d8;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    letter-spacing: -0.015em;
+  }
+  .stats-row .stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .stats-row {
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 0 20px 28px;
+      padding-bottom: max(28px, env(safe-area-inset-bottom));
+    }
+    .stats-row .stat {
+      white-space: normal;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* The clip is paused on its first frame by App.tsx under reduced motion —
+     a still frame of smoke, no movement. */
+}
